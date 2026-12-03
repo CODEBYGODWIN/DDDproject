@@ -1,10 +1,8 @@
-package fr.ynov.nuitsduport.billet.festivalier.domaine;
+package fr.ynov.nuitsduport.billet.billeterie.domaine.Festivalier;
 
 import fr.ynov.nuitsduport.shared.festivalierId;
 
-/**
- * festivalierRegistered
- */
+
 public record festivalierRegistered(festivalierId id) {
 
 }
