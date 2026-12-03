@@ -1,19 +1,21 @@
 package fr.ynov.nuitsduport.billet.billeterie.domaine.Festivalier;
 
-import fr.ynov.nuitsduport.billet.billeterie.domaine.festivalierRegistered;
+import java.time.LocalDate;
+
 import fr.ynov.nuitsduport.shared.FullName;
 import fr.ynov.nuitsduport.shared.festivalierId;
 
 public class festivalier {
-    private  festivalierId id;
-    private FullName name;
-    private  String email;
+    private final festivalierId id;
+    private final FullName name;
+    private final String email;
+    private final LocalDate date_Naissance;
 
-    public festivalier(festivalierId id, FullName name, String email) {
+    public festivalier(festivalierId id, FullName name, String email, LocalDate date_Naissance) {
         this.id = id;
         this.name = name;
         this.email = email;
-        record(new festivalierRegistered(id));
+        this.date_Naissance = date_Naissance;
     }
 
     public festivalierId id() {
@@ -28,16 +30,19 @@ public class festivalier {
         return email;
     }
 
-   
-
+    public LocalDate date_Naissance() {
+        return date_Naissance;
+    }
 
     @Override
     public boolean equals(Object other) {
-        return other instanceof festivalier festivalier && id.equals(festivalier.id);
+        if (this == other) return true;
+        if (!(other instanceof festivalier festivalier)) return false;
+        return id.equals(festivalier.id);
     }
 
-    private void record(festivalierRegistered festivalierRegistered) {
-        throw new UnsupportedOperationException("Not supported yet.");
+    @Override
+    public int hashCode() {
+        return id.hashCode();
     }
-
 }
