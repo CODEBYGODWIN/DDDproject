@@ -1,4 +1,4 @@
-package fr.ynov.nuitsduport.billet.festivalier.infrastructure;
+package fr.ynov.nuitsduport.billetterie.infrastructure;
 
 import java.util.HashMap;
 import java.util.Map;
