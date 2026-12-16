@@ -30,3 +30,8 @@ billet, et refuse si la jauge est atteinte ; alors seulement le billet est cré�
 - Les 48 heures de R2 se comptent-elles avant le début du festival, ou avant le jour du billet ? En attendant
   la réponse du métier, avant le jour du billet.
 - Le Pass, billet de trois jours, compte-t-il dans la jauge de chacun des trois jours ?
+
+## Journal d'implémentation
+
+Les décisions concernant les cas d'usage et leur démonstration sont consignées dans
+[`journal-cas-usage.md`](journal-cas-usage.md).
