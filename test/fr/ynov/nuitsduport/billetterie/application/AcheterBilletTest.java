@@ -17,6 +17,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class AcheterBilletTest {
 
@@ -40,5 +41,19 @@ class AcheterBilletTest {
         assertSame(billet, billets.findById(billet.id()).orElseThrow());
         assertSame(vente, ventes.findById(vente.id()).orElseThrow());
         assertEquals(List.of(new BilletAchete(billet.id(), acheteur, vente.jour(), prix)), billet.events());
+    }
+
+    @Test
+    void refuseDAcheterSiLaVenteNEstPasOuverteEtNEnregistreAucunBillet() {
+        InMemoryVenteRepository ventes = new InMemoryVenteRepository();
+        InMemoryBilletRepository billets = new InMemoryBilletRepository();
+        Vente vente = new Vente(VenteId.generate(), new JourFestival(LocalDate.of(2027, 7, 10)));
+        ventes.save(vente);
+        FestivalierId acheteur = FestivalierId.generate();
+
+        assertThrows(IllegalStateException.class, () -> new AcheterBillet(ventes, billets)
+                .execute(vente.id(), acheteur, Prix.euros("49")));
+
+        assertEquals(0, vente.festivaliers().festivaliers());
     }
 }
